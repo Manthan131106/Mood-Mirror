@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #0A0A0F;
+  --color-dark-card: #12121A;
+  --color-dark-surface: #1A1A2E;
+  --color-cyan: #00BCD4;
+  --color-indigo: #3C3489;
+  --color-purple: #7B2FBE;
+  --color-pink: #E91E8A;
+  --color-teal: #009688;
+}
+
+/* Floating Orbs Animation */
+@keyframes float-orb {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  25% { transform: translate(30px, -40px) scale(1.1); opacity: 0.5; }
+  50% { transform: translate(-20px, -80px) scale(0.9); opacity: 0.4; }
+  75% { transform: translate(40px, -30px) scale(1.05); opacity: 0.35; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 188, 212, 0.3), 0 0 40px rgba(60, 52, 137, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(0, 188, 212, 0.6), 0 0 60px rgba(60, 52, 137, 0.4); }
+}
+
+@keyframes scan-line {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+@keyframes wave-bars {
+  0%, 100% { height: 8px; }
+  50% { height: 32px; }
+}
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+@keyframes robot-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes wave-move {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-float-orb { animation: float-orb 8s ease-in-out infinite; }
+.animate-float-orb-2 { animation: float-orb 10s ease-in-out infinite 1s; }
+.animate-float-orb-3 { animation: float-orb 12s ease-in-out infinite 2s; }
+.animate-float-orb-4 { animation: float-orb 9s ease-in-out infinite 3s; }
+.animate-float-orb-5 { animation: float-orb 11s ease-in-out infinite 0.5s; }
+.animate-float-orb-6 { animation: float-orb 7s ease-in-out infinite 1.5s; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-scan { animation: scan-line 2s linear infinite; }
+.animate-robot-float { animation: robot-float 3s ease-in-out infinite; }
+.animate-fade-in-up { animation: fade-in-up 0.5s ease-out forwards; }
+.animate-gradient { animation: gradient-shift 3s ease infinite; background-size: 200% 200%; }
+.animate-wave { animation: wave-move 4s linear infinite; }
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #00BCD4, #3C3489, #7B2FBE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #00BCD4, #3C3489);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-glow {
+  background: linear-gradient(135deg, #00BCD4, #3C3489);
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.3), 0 0 40px rgba(60, 52, 137, 0.2);
+  transition: all 0.3s ease;
+}
+.btn-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 188, 212, 0.5), 0 0 60px rgba(60, 52, 137, 0.4);
+}
+
+.carbon-texture {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0A0A0F; }
+::-webkit-scrollbar-thumb { background: #3C3489; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00BCD4; }
+
+/* Light mode overrides */
+.light-mode {
+  --color-dark-bg: #F5F5FA;
+  --color-dark-card: #FFFFFF;
+  --color-dark-surface: #EEEEF5;
+}
